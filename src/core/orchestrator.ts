@@ -33,7 +33,7 @@ import type { SnapshotBuilder } from "./snapshot-builder.js";
 import type { TaskRouter } from "./task-router.js";
 import type { HandoffDecision } from "./handoff-manager.js";
 import type { AgentId } from "../schemas/agent.schema.js";
-import { v4 as uuidv4 } from "uuid";
+import crypto from "node:crypto";
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
@@ -195,7 +195,7 @@ export class Orchestrator extends EventEmitter {
     health: string,
     reason: string
   ): Promise<void> {
-    const correlationId = uuidv4();
+    const correlationId = crypto.randomUUID();
 
     if (health === "exhausted") {
       await this.store.appendEvent({

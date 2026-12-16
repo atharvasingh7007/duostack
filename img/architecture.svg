@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="540" rx="16" fill="#0f172a"/>
+  <text x="480" y="38" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">DuoStack — Multi-Project Control Plane &amp; Workflow Engine</text>
+  <text x="480" y="58" text-anchor="middle" fill="#94a3b8" font-size="12">One platform • Concurrent isolated projects • Pluggable Local &amp; AWS Storage</text>
+
+  <!-- Row 1: Clients & Triggers -->
+  <g>
+    <rect x="40" y="80" width="205" height="66" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="142" y="108" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">MCP Clients</text>
+    <text x="142" y="128" text-anchor="middle" fill="#cbd5e1" font-size="11">Claude Chats, Antigravity, Cursor</text>
+
+    <rect x="265" y="80" width="205" height="66" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="367" y="108" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">IDE &amp; CLI Runners</text>
+    <text x="367" y="128" text-anchor="middle" fill="#cbd5e1" font-size="11">VS Code, Shell, GitHub Actions</text>
+
+    <rect x="490" y="80" width="205" height="66" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="592" y="108" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">Workflow Triggers</text>
+    <text x="592" y="128" text-anchor="middle" fill="#cbd5e1" font-size="11">5-Field Cron &amp; Signed Webhooks</text>
+
+    <rect x="715" y="80" width="205" height="66" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+    <text x="817" y="108" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Operator Console</text>
+    <text x="817" y="128" text-anchor="middle" fill="#cbd5e1" font-size="11">Live SSE Dashboard &amp; Approvals</text>
+  </g>
+
+  <!-- Arrows Row 1 -> Row 2 -->
+  <line x1="142" y1="146" x2="142" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="367" y1="146" x2="367" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="592" y1="146" x2="592" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="817" y1="146" x2="817" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Control Plane Core -->
+  <rect x="40" y="182" width="880" height="132" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="480" y="206" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="700">Control Plane Core (Per-Project Partitioned &amp; Tenant Isolated)</text>
+
+  <rect x="60" y="222" width="195" height="74" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="157" y="248" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Universal Source Router</text>
+  <text x="157" y="266" text-anchor="middle" fill="#cbd5e1" font-size="11">Project-bound capabilities</text>
+  <text x="157" y="282" text-anchor="middle" fill="#94a3b8" font-size="10">Claude, AG, Cursor, VS Code</text>
+
+  <rect x="275" y="222" width="195" height="74" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="372" y="248" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Workflow DAG Engine</text>
+  <text x="372" y="266" text-anchor="middle" fill="#cbd5e1" font-size="11">Fair-Share Deficit Round-Robin</text>
+  <text x="372" y="282" text-anchor="middle" fill="#94a3b8" font-size="10">Backoff/Jitter • HITL • DLQ</text>
+
+  <rect x="490" y="222" width="195" height="74" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="587" y="248" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Leases &amp; Reconciliation</text>
+  <text x="587" y="266" text-anchor="middle" fill="#cbd5e1" font-size="11">Intent-before-action steps</text>
+  <text x="587" y="282" text-anchor="middle" fill="#94a3b8" font-size="10">20m Leases • Git Hash Diff</text>
+
+  <rect x="705" y="222" width="195" height="74" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="802" y="248" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Security &amp; Stacklit</text>
+  <text x="802" y="266" text-anchor="middle" fill="#cbd5e1" font-size="11">AES-256-GCM AAD • SSRF Guard</text>
+  <text x="802" y="282" text-anchor="middle" fill="#94a3b8" font-size="10">~87-93% Context Token Savings</text>
+
+  <!-- Arrows Row 2 -> Row 3 -->
+  <line x1="180" y1="314" x2="180" y2="348" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="314" x2="480" y2="348" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="314" x2="780" y2="348" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Storage & Portability -->
+  <rect x="40" y="352" width="280" height="148" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="180" y="382" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">Local OSS (--storage=local)</text>
+  <text x="180" y="408" text-anchor="middle" fill="#ecfdf5" font-size="12">Partitioned JSONL + Atomic Registry</text>
+  <text x="180" y="430" text-anchor="middle" fill="#a7f3d0" font-size="11">Zero external DB required</text>
+  <text x="180" y="450" text-anchor="middle" fill="#a7f3d0" font-size="11">CAS Versioning + Idempotency Keys</text>
+  <text x="180" y="470" text-anchor="middle" fill="#a7f3d0" font-size="11">Runs in O(batch) memory</text>
+
+  <rect x="340" y="352" width="280" height="148" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="480" y="382" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Cloud (--storage=postgres)</text>
+  <text x="480" y="408" text-anchor="middle" fill="#fef3c7" font-size="12">PostgreSQL + Redis Coordinator</text>
+  <text x="480" y="430" text-anchor="middle" fill="#fde68a" font-size="11">UNIQUE(project_id, version) CAS</text>
+  <text x="480" y="450" text-anchor="middle" fill="#fde68a" font-size="11">Lua Atomic Locks &amp; SSE Pub/Sub</text>
+  <text x="480" y="470" text-anchor="middle" fill="#fde68a" font-size="11">Managed AWS &lt;-&gt; Self-Hosted SRE</text>
+
+  <rect x="640" y="352" width="280" height="148" rx="10" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="780" y="382" text-anchor="middle" fill="#c7d2fe" font-size="14" font-weight="700">Migrator &amp; Cold Archive</text>
+  <text x="780" y="408" text-anchor="middle" fill="#e0e7ff" font-size="12">Crash-Resumable Keyset Stream</text>
+  <text x="780" y="430" text-anchor="middle" fill="#c7d2fe" font-size="11">SHA-256 Parity + Read-Only Fence</text>
+  <text x="780" y="450" text-anchor="middle" fill="#c7d2fe" font-size="11">--throttle for low-RAM nodes</text>
+  <text x="780" y="470" text-anchor="middle" fill="#c7d2fe" font-size="11">Gzip .jsonl.gz S3 Cold Archives</text>
+</svg>

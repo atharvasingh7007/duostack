@@ -111,7 +111,7 @@ duostack serve --project /path/to/test-project
 Before submitting a PR:
 
 - [ ] `npm run typecheck` passes with zero errors
-- [ ] `npm test` passes (all 194+ tests)
+- [ ] `npm test` passes (all 259+ tests)
 - [ ] New behavior has tests
 - [ ] No direct file writes outside `EventStore`
 - [ ] No `require()` — this is a pure ESM codebase

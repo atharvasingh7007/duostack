@@ -13,6 +13,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fsPromises from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import http from "node:http";
 import { LocalStorageBundle } from "../storage/index.js";
 import {
   parseWorkflowSpec,
@@ -336,5 +337,54 @@ steps:
     const { replayRun } = await engine.replayDLQItem("proj_1", dlq[0]!.dlqId, "atharva");
     expect(replayRun.runId).not.toBe(run.runId);
     expect(await storage.workflows.listDLQ("proj_1")).toHaveLength(0);
+  });
+
+  it("executes shell_exec and http_request steps with secret masking cleanly", async () => {
+    const server = http.createServer((_req, res) => {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ ok: true }));
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+    const addr = server.address() as { port: number };
+
+    try {
+      await storage.secrets.setSecret("proj_1", "ECHO_SECRET", "top_secret_val");
+      const wf = await engine.registerWorkflow("proj_1", {
+        name: "HTTP + Shell Workflow",
+        steps: [
+          {
+            id: "ping",
+            name: "Local HTTP Ping",
+            kind: "http_request",
+            config: {
+              url: `http://127.0.0.1:${addr.port}/hook`,
+              method: "POST",
+              allowPrivateNetwork: true,
+              headers: { Authorization: "Bearer {{secrets.ECHO_SECRET}}" },
+              body: { run: "{{run.runId}}" },
+            },
+          },
+          {
+            id: "sh",
+            name: "Run Echo Shell",
+            kind: "shell_exec",
+            dependsOn: ["ping"],
+            config: { command: "node -e \"console.log('ok')\"" },
+          },
+        ],
+      });
+
+      const { run } = await engine.triggerWorkflow("proj_1", wf.workflowId, {
+        triggeredBy: "developer",
+      });
+      await engine.tickOnce();
+
+      const completed = await storage.workflows.getRun("proj_1", run.runId);
+      expect(completed?.status).toBe("completed");
+      expect(completed?.steps["ping"]?.output?.["statusCode"]).toBe(200);
+      expect(String(completed?.steps["sh"]?.output?.["stdout"])).toContain("ok");
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });

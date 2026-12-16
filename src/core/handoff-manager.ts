@@ -27,7 +27,7 @@ import type { SnapshotBuilder } from "./snapshot-builder.js";
 import type { AgentId, AgentSnapshot } from "../schemas/agent.schema.js";
 import type { Task, HandoffPayload } from "../schemas/task.schema.js";
 import { TASK_ROUTING } from "../schemas/task.schema.js";
-import { v4 as uuidv4 } from "uuid";
+import crypto from "node:crypto";
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
@@ -189,7 +189,7 @@ export class HandoffManager extends EventEmitter {
     const dyingAgent = task.lease.claimedBy;
     const fallbackAgent = this.selectFallback(task, dyingAgent, agents);
     const now = new Date().toISOString();
-    const correlationId = uuidv4();
+    const correlationId = crypto.randomUUID();
 
     console.log(
       `[handoff-manager] lease expired — task=${task.taskId} agent=${dyingAgent} → ${fallbackAgent}`
@@ -319,7 +319,7 @@ export class HandoffManager extends EventEmitter {
       return null;
     }
 
-    const correlationId = uuidv4();
+    const correlationId = crypto.randomUUID();
     const now = new Date().toISOString();
 
     const reconciliation = await this.buildReconciliationInstruction(task);

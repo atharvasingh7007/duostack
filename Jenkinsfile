@@ -27,7 +27,7 @@ pipeline {
             sh 'npm run typecheck'
           }
         }
-        stage('Automated Tests (194 tests)') {
+        stage('Automated Tests (259 tests)') {
           steps {
             sh 'npm ci'
             sh 'npm test'

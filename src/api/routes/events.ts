@@ -19,7 +19,7 @@
  */
 
 import { Router, type Request, type Response } from "express";
-import { v4 as uuidv4 } from "uuid";
+import crypto from "node:crypto";
 import type { Orchestrator } from "../../core/orchestrator.js";
 import type { EventType } from "../../schemas/event.schema.js";
 import type { AgentId } from "../../schemas/agent.schema.js";
@@ -198,7 +198,7 @@ export function eventsRouter(orchestrator: Orchestrator): Router {
       const appendInput = {
         eventType: eventType as EventType,
         actor: actor as AgentId | "orchestrator" | "developer" | "system",
-        correlationId: typeof correlationId === "string" ? correlationId : uuidv4(),
+        correlationId: typeof correlationId === "string" ? correlationId : crypto.randomUUID(),
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         payload: payload as any,
       };

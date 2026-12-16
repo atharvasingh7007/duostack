@@ -279,5 +279,65 @@ describe("LocalStorageBundle (Multi-Tenant & Concurrency)", () => {
     expect(await store.secrets.getSecret("proj_a", "STRIPE_KEY")).toBe("sk_live_abc");
     expect(await store.secrets.getSecret("proj_b", "STRIPE_KEY")).toBe("sk_live_xyz");
     expect(await store.secrets.listSecretNames("proj_a")).toEqual(["STRIPE_KEY"]);
+    expect(await store.secrets.deleteSecret("proj_a", "STRIPE_KEY")).toBe(true);
+    expect(await store.secrets.getSecret("proj_a", "STRIPE_KEY")).toBeNull();
+  });
+
+  it("manages API keys, user emails, sessions, pubsub, and source bindings", async () => {
+    expect((await store.projects.getUserByEmail("DEV@duostack.dev"))?.userId).toBe("user_1");
+    expect((await store.projects.getProjectBySlug("user_1", "alpha"))?.projectId).toBe("proj_a");
+    expect((await store.projects.getProjectByRepoPath("user_1", "/repos/alpha"))?.projectId).toBe("proj_a");
+
+    const { rawKey, keyPrefix, keyHash } = generateApiKey("ds_proj");
+    await store.projects.createApiKey({
+      keyId: "key_1",
+      userId: "user_1",
+      projectId: "proj_a",
+      name: "CI Key",
+      prefix: keyPrefix,
+      keyHash,
+      scopes: ["workflows:trigger"],
+      createdAt: new Date().toISOString(),
+      expiresAt: null,
+      revokedAt: null,
+    });
+
+    const fetched = await store.projects.getApiKeyByHash(hashApiKey(rawKey));
+    expect(fetched?.keyId).toBe("key_1");
+    expect(await store.projects.listApiKeys("user_1", "proj_a")).toHaveLength(1);
+    expect(await store.projects.revokeApiKey("key_1", "user_1")).toBe(true);
+    expect((await store.projects.getApiKeyByHash(keyHash))?.revokedAt).not.toBeNull();
+
+    await store.projects.upsertSession({
+      sessionId: "sess_1",
+      userId: "user_1",
+      projectId: "proj_a",
+      sourceId: "claude-chat-1",
+      workspacePath: "/repos/alpha",
+      boundAt: new Date().toISOString(),
+      lastSeenAt: new Date().toISOString(),
+    });
+    expect((await store.projects.getSession("sess_1"))?.projectId).toBe("proj_a");
+    expect(await store.projects.listSessions("user_1", "proj_a")).toHaveLength(1);
+
+    await store.projects.upsertProjectSource("proj_a", {
+      sourceId: "cursor",
+      displayName: "Cursor",
+      kind: "mcp_client",
+      capabilities: ["build"],
+      priority: 2,
+      fallbackSourceId: null,
+      maxConcurrentLeases: 2,
+      enabled: true,
+    });
+    expect((await store.projects.getProject("proj_a"))?.sources.some((s) => s.sourceId === "cursor")).toBe(true);
+    await store.projects.removeProjectSource("proj_a", "cursor");
+    expect((await store.projects.getProject("proj_a"))?.sources.some((s) => s.sourceId === "cursor")).toBe(false);
+
+    const received: unknown[] = [];
+    const unsub = await store.pubsub.subscribe("chan", (p) => received.push(p));
+    await store.pubsub.publish("chan", { hello: "world" });
+    await unsub();
+    expect(received).toEqual([{ hello: "world" }]);
   });
 });

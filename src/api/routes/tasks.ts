@@ -16,7 +16,7 @@
  */
 
 import { Router, type Request, type Response } from "express";
-import { v4 as uuidv4 } from "uuid";
+import crypto from "node:crypto";
 import type { Orchestrator } from "../../core/orchestrator.js";
 import { HandoffManager } from "../../core/handoff-manager.js";
 import type { AgentId } from "../../schemas/agent.schema.js";
@@ -127,7 +127,7 @@ export function tasksRouter(orchestrator: Orchestrator): Router {
     }
 
     const agentId = agent as AgentId;
-    const correlationId = uuidv4();
+    const correlationId = crypto.randomUUID();
 
     try {
       const [tasksSnapshot, agentsSnapshot] = await Promise.all([
@@ -244,7 +244,7 @@ export function tasksRouter(orchestrator: Orchestrator): Router {
 
     const agentId = agent as AgentId;
     const s = step as Record<string, unknown>;
-    const correlationId = uuidv4();
+    const correlationId = crypto.randomUUID();
 
     // Validate required step fields
     const required = ["stepId", "stepNumber", "summary", "targetFiles",
@@ -346,7 +346,7 @@ export function tasksRouter(orchestrator: Orchestrator): Router {
     }
 
     const agentId = body.agent as AgentId;
-    const correlationId = uuidv4();
+    const correlationId = crypto.randomUUID();
     const taskComplete = body.taskComplete === true;
 
     try {
