@@ -16,6 +16,12 @@ export { LocalStorageBundle, LocalLockProvider, LocalPubSubProvider } from "./lo
 export { PostgresStorageBundle, type PostgresStorageOptions } from "./cloud/postgres-store.js";
 export { RedisCoordinator } from "./cloud/redis-coordinator.js";
 export { POSTGRES_MIGRATIONS, runPostgresMigrations } from "./cloud/migrations.js";
+export {
+  runResumableMigration,
+  type MigrationOptions,
+  type MigrationReport,
+} from "./migrator/migration-engine.js";
+export { exportProjectArchive, type ArchiveManifest } from "./migrator/archiver.js";
 
 export interface StorageFactoryConfig {
   mode?: "local" | "postgres";
